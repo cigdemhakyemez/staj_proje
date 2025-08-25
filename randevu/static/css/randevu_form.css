@@ -1,0 +1,269 @@
+:root {
+  --primary-color: #0057b8;
+  --hover-color: #004a9f;
+  --background-light: #f5f5f5;
+  --text-dark: #333;
+  --text-muted: #666;
+  --border-color: #ccc;
+}
+
+/* Genel gövde */
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-color: var(--background-light);
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden; /* ✅ Taşmayı engeller */
+  padding: 16px;       /* ✅ Mobilde içerik kenara yapışmasın */
+  box-sizing: border-box;
+}
+
+/* Form kutusu */
+.form-container {
+  max-width: 600px;
+  width: 100%;
+  max-height: calc(100vh - 130px); /* Logo + boşluk hesaba katıldı */
+  overflow-y: auto;
+  padding: 24px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+}
+
+/* Logo sabit konumda ve sola alındı */
+.logo-box {
+  position: fixed;
+  top: 24px;
+  left: 32px;
+  z-index: 1000;
+  max-width: 180px;
+}
+
+.logo-box img {
+  height: 95px !important;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.logo-box img:hover {
+  transform: scale(1.05);
+}
+
+/* Başlık */
+h1, h2 {
+  text-align: center;
+  margin-bottom: 16px;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+/* Açıklama metni */
+p {
+  text-align: center;
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+/* Etiketler */
+label {
+  display: block;
+  font-weight: 600;
+  margin: 12px 0 6px;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+}
+
+/* Giriş alanları */
+input[type="text"],
+input[type="email"],
+select {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: #fff;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--primary-color);
+  outline: none;
+}
+
+/* Takvim yapısı */
+.takvim-tablosu {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin: 10px 0 20px;
+}
+
+.takvim-hucre {
+  padding: 10px;
+  font-size: 0.85rem;
+  text-align: center;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: #fff;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.takvim-hucre:hover {
+  background-color: #e0f7fa;
+}
+
+.takvim-hucre.secili {
+  background-color: var(--primary-color);
+  color: #fff;
+  border-color: var(--primary-color);
+}
+
+.takvim-hucre.pasif {
+  background-color: #eee;
+  color: #999;
+  cursor: not-allowed;
+}
+
+/* Buton */
+button {
+  width: 100%;
+  margin-top: 1px;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background-color: var(--primary-color);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: var(--hover-color);
+}
+
+/* Bilgilendirme ve hata metinleri */
+.error-text {
+  color: #d32f2f;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+
+.info-text {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 5px;
+}
+
+/* Bildirim kutusu alanı */
+.custom-alert-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+}
+
+/* Bildirim kutusu */
+.custom-alert {
+  padding: 12px 18px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: opacity 0.3s ease;
+  text-align: center;
+  max-width: 90vw;
+}
+
+/* Başarı mesajı */
+.custom-success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+/* Uyarı mesajı */
+.custom-warning {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeeba;
+}
+
+/* Hata mesajı */
+.custom-error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* Footer gizlensin */
+.footer {
+  display: none;
+}
+
+/* ✅ Mobil uyumlu düzenlemeler */
+@media (max-width: 600px) {
+  body {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+  }
+
+  .logo-box {
+    position: relative;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin: 0 auto 16px;
+    max-width: 140px;
+    text-align: center;
+  }
+
+  .logo-box img {
+    height: 56px !important;
+  }
+
+  .form-container {
+    margin: 0 auto;
+    padding: 16px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .takvim-tablosu {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .takvim-hucre {
+    font-size: 0.75rem;
+    padding: 8px;
+  }
+
+  .custom-alert {
+    font-size: 0.85rem;
+    padding: 10px 14px;
+    max-width: 95vw;
+  }
+}
+
+@media (max-width: 768px) {
+  .logo-box {
+    display: none;
+  }
+}

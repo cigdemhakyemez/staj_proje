@@ -1,0 +1,199 @@
+{% extends "randevu/base.html" %}
+{% load static %}
+
+{% block title %}innoFert | Randevu Oluştur{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/randevu_form.css' %}">
+
+
+<div class="form-container">
+  <h2>📅 Randevu Oluştur</h2>
+
+  {% if form.errors %}
+    <div class="form-errors">
+      {% for field in form %}
+        {% for error in field.errors %}
+          <p class="error-text">{{ error }}</p>
+        {% endfor %}
+      {% endfor %}
+      {% for error in form.non_field_errors %}
+        <p class="error-text">{{ error }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- 🔧 Formun action'ı artık doğru URL'ye yönlendiriliyor -->
+  <form method="POST" action="{% url 'randevu:randevu_olustur' %}" novalidate>
+    {% csrf_token %}
+
+    <label for="egitimSecimi">Eğitim:</label>
+    <select id="egitimSecimi" name="egitim_turu" onchange="selectEgitimDropdown(this)" required>
+      <option value="">Almak İstediğiniz Eğitimi Seçiniz</option>
+      <option value="Python">Python Eğitimi</option>
+      <option value="Web Tasarımı">Web Tasarımı</option>
+      <option value="Veri Analizi">Veri Analizi</option>
+    </select>
+
+    <label for="tarihSecimi">Tarih Seç:</label>
+    <input type="hidden" id="tarihSecimi" name="tarih" required>
+    <div id="takvimTablosu" class="takvim-tablosu"></div>
+    <small class="info-text">Yalnızca bugünden itibaren 14 gün içinde tarih seçebilirsiniz.</small>
+
+    <label for="saatSecimi">Saat Seç:</label>
+    <select id="saatSecimi" onchange="saatSecildi(this)">
+      <option value="">Lütfen saat seçiniz</option>
+    </select>
+    <p id="saat-araligi-goster" class="info-text"></p>
+    <input type="hidden" name="saat_araligi" id="saat-araligi-input">
+    <input type="hidden" name="egitim_suresi" id="egitim-suresi-input">
+
+    <label for="email">E-posta Adresiniz:</label>
+    <input type="email" id="email" name="email" placeholder="ornek@eposta.com" required>
+
+    <button type="submit" class="button">Randevuyu Oluştur</button>
+  </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Tüm JavaScript kodların buraya taşındı
+  let seciliEgitimID = "";
+  let seciliTarih = "";
+
+  const egitimSureleri = {
+    "Python": 1,
+    "Web Tasarımı": 2,
+    "Veri Analizi": 2
+  };
+
+  const resmiTatiller = [
+    "2025-04-23", "2025-05-01", "2025-05-19",
+    "2025-07-20", "2025-08-30"
+  ];
+
+  function hesaplaBitis(baslangic, sureSaat) {
+    const [saat, dakika] = baslangic.split(":").map(Number);
+    const baslangicDate = new Date(0, 0, 0, saat, dakika);
+    const bitisDate = new Date(baslangicDate.getTime() + sureSaat * 60 * 60 * 1000);
+    return `${bitisDate.getHours().toString().padStart(2, '0')}:${bitisDate.getMinutes().toString().padStart(2, '0')}`;
+  }
+
+  function blokUygunMu(secilenSaat, egitim_suresi, saatler) {
+    const index = saatler.findIndex(s => s.saat === secilenSaat);
+    const gerekliBlokSayisi = egitim_suresi * 2;
+    const bloklar = saatler.slice(index, index + gerekliBlokSayisi);
+    return bloklar.length === gerekliBlokSayisi && bloklar.every(b => b.uygun);
+  }
+
+  function selectEgitimDropdown(selectElement) {
+    seciliEgitimID = selectElement.value;
+    document.getElementById("egitim-suresi-input").value = egitimSureleri[seciliEgitimID] || "";
+    fetchSaatler();
+  }
+
+  function fetchSaatler() {
+    if (!seciliEgitimID || !seciliTarih) return;
+    const egitim_suresi = egitimSureleri[seciliEgitimID];
+    const bugunStr = new Date().toISOString().split("T")[0];
+    const ayniGunMu = seciliTarih === bugunStr;
+
+    fetch(`/saatleri-getir?tarih=${seciliTarih}&egitim_suresi=${egitim_suresi}`)
+      .then(res => res.json())
+      .then(data => {
+        const select = document.getElementById("saatSecimi");
+        select.innerHTML = `<option value="">Lütfen saat seçiniz</option>`;
+        let uygunSaatSayisi = 0;
+
+        if (data.saatler?.length > 0) {
+          data.saatler.forEach(item => {
+            const blokUygun = blokUygunMu(item.saat, egitim_suresi, data.saatler);
+            if (item.uygun && !ayniGunMu && blokUygun) {
+              const baslangicSaat = item.saat.slice(0, 5);
+              const bitisSaat = hesaplaBitis(baslangicSaat, egitim_suresi);
+              const aralik = `${baslangicSaat} - ${bitisSaat}`;
+              const option = document.createElement("option");
+              option.value = aralik;
+              option.textContent = aralik;
+              select.appendChild(option);
+              uygunSaatSayisi++;
+            }
+          });
+          if (uygunSaatSayisi === 0) disableGun(seciliTarih);
+        } else {
+          disableGun(seciliTarih);
+        }
+      })
+      .catch(error => {
+        console.error("Saat verisi alınamadı:", error);
+      });
+  }
+
+  function saatSecildi(selectElement) {
+    const aralik = selectElement.value;
+    document.getElementById("saat-araligi-goster").textContent = aralik ? `Seçilen saat aralığı: ${aralik}` : "";
+    document.getElementById("saat-araligi-input").value = aralik;
+  }
+
+  function disableGun(tarihStr) {
+    const hucre = document.querySelector(`.takvim-hucre[data-tarih="${tarihStr}"]`);
+    if (hucre) {
+      hucre.classList.add("pasif");
+      hucre.classList.remove("secili");
+      hucre.title = "Bu gün dolu";
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const container = document.getElementById("takvimTablosu");
+    const bugun = new Date();
+    const bugunStr = bugun.toISOString().split("T")[0];
+    const gunAdlari = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
+    const ayAdlari = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+
+    for (let i = 0; i < 14; i++) {
+      const tarih = new Date();
+      tarih.setDate(bugun.getDate() + i);
+      const tarihStr = tarih.toISOString().split("T")[0];
+      const gun = tarih.getDay();
+      const gunAdi = gunAdlari[(gun + 6) % 7];
+      const ayAdi = ayAdlari[tarih.getMonth()];
+
+      const hucre = document.createElement("div");
+      hucre.className = "takvim-hucre";
+      hucre.dataset.tarih = tarihStr;
+      hucre.innerHTML = `<strong>${gunAdi}</strong><br>${tarih.getDate()} ${ayAdi}`;
+
+      const pasifMi = gun === 0 || gun === 6 || resmiTatiller.includes(tarihStr) || tarihStr === bugunStr;
+
+      if (pasifMi) {
+        hucre.classList.add("pasif");
+        hucre.title = "Bu gün seçilemez";
+      } else {
+        hucre.title = "Tıklayarak saat seçin";
+        hucre.addEventListener("click", () => {
+          document.querySelectorAll(".takvim-hucre").forEach(h => h.classList.remove("secili"));
+          hucre.classList.add("secili");
+          document.getElementById("tarihSecimi").value = tarihStr;
+          seciliTarih = tarihStr;
+          fetchSaatler();
+        });
+      }
+
+      container.appendChild(hucre);
+    }
+
+    const form = document.querySelector("form");
+    form.addEventListener("submit", function(e) {
+      const saatAraligi = document.getElementById("saat-araligi-input").value;
+      if (!saatAraligi) {
+        e.preventDefault();
+        alert("Lütfen saat seçimi yapınız.");
+        document.getElementById("saatSecimi").focus();
+      }
+    });
+  });
+</script>
+{% endblock %}
+

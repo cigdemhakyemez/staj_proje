@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-posta Girişi</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <div class="container">
+    <a href="#" onclick="location.reload();">
+      <img src="{% static 'img/logo_innofert.png' %}" alt="Logo" class="logo">
+    </a>
+
+    <h1 class="email-title">Randevuya devam etmek için e-posta adresinizi girin</h1>
+
+    <form method="post" action="{% url 'randevu:mail_giris' %}">
+        {% csrf_token %}
+        <input type="hidden" name="hedef" value="{{ request.GET.hedef }}">
+        <input type="email" name="email" required placeholder="E-posta adresiniz" class="email-input">
+        <button type="submit" class="main-button">Devam Et</button>
+    </form>
+
+    <footer>
+      <p>© 2025 innoFert. Tüm hakları saklıdır.</p>
+      <div class="footer-links">
+        <a href="#">Gizlilik</a>
+        <a href="#">Kullanım Şartları</a>
+        <a href="#">İletişim</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

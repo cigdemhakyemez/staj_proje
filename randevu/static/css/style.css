@@ -1,0 +1,296 @@
+/* Sayfa genel düzeni */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* İçerik kutusu */
+.container {
+  text-align: center;
+  max-width: 600px;
+  padding: 20px;
+}
+
+/* Logo (genel) */
+.logo {
+  width: min(35vw, 220px);
+  height: auto;
+  margin-bottom: 30px;
+  border-radius: 8px;
+  background-color: transparent;
+  transition: transform 0.2s ease;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+/* Başlık ve açıklama */
+h1 {
+  font-size: 2.4em;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.intro-text {
+  font-size: 1.1em;
+  margin-bottom: 30px;
+  color: #555;
+}
+
+/* Butonlar */
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.main-button {
+  background-color: #001F4D;
+  color: white;
+  padding: 12px 24px;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 1em;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.main-button:hover {
+  background-color: #001F4D;
+  transform: translateY(-2px);
+}
+
+/* Footer */
+footer {
+  font-size: 0.9em;
+  color: #666;
+}
+
+.footer-links {
+  margin-top: 10px;
+}
+
+.footer-links a {
+  color: #007BFF;
+  text-decoration: underline;
+  margin: 0 8px;
+}
+
+.email-input {
+  width: 100%;
+  max-width: 400px;
+  padding: 10px 14px;
+  font-size: 1em;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.email-title {
+  font-size: 1.4rem;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.success-container {
+  max-width: 600px;
+  margin: 60px auto;
+  padding: 24px;
+  background-color: #fff;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: none;
+}
+
+.static-logo {
+  position: static;
+  margin: 0 auto 20px;
+  text-align: center;
+}
+
+.white-bg {
+  background-color: #fff !important;
+}
+
+@media (max-width: 480px) {
+  .kutucuk {
+    padding: 20px;
+    font-size: 0.95rem;
+  }
+}
+
+.baslik {
+  color: #001F4D;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.footer {
+  display: none;
+}
+
+/* Sayfa kapsayıcı */
+.page-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding-bottom: 48px;
+}
+
+/* 🔷 SADECE RANDEVULARIM SAYFASI İÇİN ÖZEL STİLLER */
+body.randevularim-page {
+  background-color: #fff;
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Logo: en üstte ve ortalanmış */
+body.randevularim-page .logo-box {
+  text-align: center;
+  margin: 12px auto 16px;
+}
+
+body.randevularim-page .logo-box img {
+  max-width: 220px;
+  height: auto;
+  transition: transform 0.2s ease;
+}
+
+body.randevularim-page .logo-box img:hover {
+  transform: scale(1.05);
+}
+
+/* Randevularım kutusu: başlık + içerik */
+body.randevularim-page .randevu-wrapper {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  padding: 32px 24px;
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto 48px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Başlık */
+body.randevularim-page .randevu-wrapper h2 {
+  font-size: 1.8em;
+  font-weight: 600;
+  color: #001F4D;
+  margin-bottom: 24px;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+/* İç kutucuklar */
+body.randevularim-page .text-box {
+  background-color: #e6f4f9;       /* buz mavisi tonu */
+  color: #004b66;                  /* koyu mavi metin */
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  text-align: center;
+  line-height: 1.5;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Randevu kartları */
+body.randevularim-page .card {
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* Footer gizleme */
+body.randevularim-page .footer {
+  display: none;
+}
+
+/* Mobil uyum */
+@media (max-width: 768px) {
+  body.randevularim-page .logo-box {
+    margin-top: 24px;
+  }
+
+  body.randevularim-page .randevu-wrapper {
+    padding: 24px 16px;
+  }
+
+  body.randevularim-page .randevu-wrapper h2 {
+    font-size: 1.6em;
+  }
+
+  body.randevularim-page .text-box {
+    font-size: 0.95rem;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+
+  body.randevularim-page .page-container {
+    padding: 0 12px 32px;
+  }
+}
+
+.randevu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* genişlik artırıldı */
+  gap: 28px;
+  padding: 0 20px;
+}
+
+.randevu-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 24px 20px; /* iç boşluk artırıldı */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease;
+}
+
+.randevu-card:hover {
+  transform: scale(1.02);
+}
+
+.randevu-card h5 {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+
+.randevu-card p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+/* Mobil uyum */
+@media (max-width: 768px) {
+  .randevu-grid {
+    grid-template-columns: 1fr;
+    padding: 0 12px;
+  }
+
+  .randevu-card {
+    padding: 20px 16px;
+  }
+}
+

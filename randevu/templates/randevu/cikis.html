@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Çıkış Yapıldı{% endblock %}
+{% block body_class %}logout-page{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* 🔹 Sadece logout sayfası için */
+  body.logout-page {
+    background-color: #fefefe;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 40px;
+    min-height: 100vh;
+  }
+
+  .logo-box {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .logo-box img {
+    height: 80px;
+    max-width: 100%;
+  }
+
+  .mesaj-kutusu {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 30px 40px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    font-family: "Segoe UI", sans-serif;
+  }
+
+  .mesaj-kutusu h2 {
+    color: #001F4D;
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+  }
+
+  .mesaj-kutusu p {
+    font-size: 1rem;
+    color: #555;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="mesaj-kutusu">
+  <h2>Çıkış Yapıldı</h2>
+  <p>Bizi tercih ettiğiniz için teşekkür ederiz.</p>
+  <p>İyi günler dileriz!</p>
+  <p style="margin-top: 10px; font-size: 0.9rem; color: #888;">
+    Ana sayfaya yönlendiriliyorsunuz...
+  </p>
+</div>
+
+<script>
+  setTimeout(function() {
+    window.location.href = "{% url 'randevu:home' %}";
+  }, 4000); // 4 saniye sonra yönlendir
+</script>
+{% endblock %}

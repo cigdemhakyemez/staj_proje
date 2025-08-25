@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Randevu Başarılı{% endblock %}
+{% block show_footer %}{% endblock %}
+{% block show_alerts %}{% endblock %}
+{% block show_logo %}{% endblock %}
+
+{% block extra_css %}
+<style>
+  body {
+    background-color: #fff;
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+  }
+
+  .logo-centered {
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  .logo-centered img {
+    height: 80px;
+    width: auto;
+  }
+
+  .kutucuk {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 30px 40px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    text-align: center;
+  }
+
+  h2 {
+    color: #001F4D;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+  }
+
+  .aciklama {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 20px;
+  }
+
+  .ozet {
+  font-size: 1rem;
+  color: #333;
+  text-align: center;
+  margin-top: 20px;
+}
+
+  .ozet p {
+    margin: 6px 0;
+  }
+
+  .btn-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #001F4D;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+  }
+
+  .btn-link:hover {
+    background-color: #001F4D;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="logo-centered">
+  <img src="{% static 'img/logo_innofert.png' %}" alt="Logo">
+</div>
+
+<div class="kutucuk">
+  <h2>Randevu Başarılı</h2>
+  <p class="aciklama">Randevunuz başarıyla oluşturuldu!</p>
+
+  {% with egitim=randevu.egitim_turu tarih=randevu.tarih baslangic=randevu.baslangic_saat bitis=randevu.bitis_saat email=randevu.email onay=randevu.onaylandi %}
+    <div class="ozet">
+      <p><strong>Eğitim:</strong> {{ egitim }}</p>
+      <p><strong>Tarih:</strong> {{ tarih|date:"d.m.Y" }}</p>
+      <p><strong>Saat:</strong> {{ baslangic }} - {{ bitis }}</p>
+      <p><strong>E-posta:</strong> {{ email }}</p>
+      <p><strong>Durum:</strong>
+        {% if onay %}
+          <span style="color: #4caf50;">✅ Onaylandı</span>
+        {% else %}
+          <span style="color: #ff9800;">⏳ Onay bekliyor</span>
+        {% endif %}
+      </p>
+    </div>
+  {% endwith %}
+
+  <a href="{% url 'randevu:cikis' %}" class="btn-link">Çıkış Yap</a>
+</div>
+{% endblock %}

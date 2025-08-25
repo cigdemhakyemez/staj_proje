@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Randevularım{% endblock %}
+{% block body_class %}randevularim-page{% endblock %}
+
+{% block show_logo %}
+  <div class="logo-box text-start mt-2 mb-2 ps-3">
+    <a href="{% url 'randevu:home' %}">
+      <img src="{% static 'img/logo_innofert.png' %}" alt="Logo" class="logo-img">
+    </a>
+  </div>
+{% endblock %}
+
+{% block show_footer %}{% endblock %}
+
+{% block content %}
+<div class="page-container mt-4">
+
+  <div class="randevu-wrapper">
+    <h2 class="text-center mb-4">📋 Randevularım</h2>
+
+    {% if randevular %}
+      <div class="randevu-grid">
+        {% for randevu in randevular %}
+          <div class="randevu-card">
+            <h5>{{ randevu.egitim_turu }}</h5>
+            <p>
+              📅 <strong>{{ randevu.tarih|date:"d.m.Y" }}</strong><br>
+              🕒 {{ randevu.baslangic_saat }} - {{ randevu.bitis_saat }}<br>
+              📌 {% if randevu.onaylandi %}
+                <span class="text-success fw-bold">✅ Onaylandı</span>
+              {% else %}
+                <span class="text-warning fw-bold">⏳ Onay Bekliyor</span>
+              {% endif %}
+            </p>
+            <form method="POST" action="{% url 'randevu:randevu_iptal' randevu.id %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-outline-danger btn-sm">❌ İptal Et</button>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="text-box text-center">
+        <p>Henüz randevunuz bulunmamaktadır.</p>
+        <p>Dilerseniz anasayfaya giderek yeni bir randevu oluşturabilirsiniz.</p>
+        <a href="{% url 'randevu:home' %}" class="main-button mt-3">🏠 Ana Sayfaya Git</a>
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% load static %}
+<header class="navbar">
+  <div class="navbar-container">
+    <a href="/" class="logo-link">
+      <img src="{% static 'img/logo_innofert.png' %}" alt="innoFert Logo" class="logo-main">
+    </a>
+    <nav class="nav-links">
+      <a href="{% url 'randevu:mail_giris' %}" class="nav-button">🗓️ Yeni Randevu</a>
+      <a href="{% url 'randevu:mail_giris' %}" class="nav-button">📋 Randevularım</a>
+      <a href="{% url 'randevu:logout' %}" class="nav-button logout">🚪 Çıkış</a>
+    </nav>
+  </div>
+</header>
